@@ -1,13 +1,18 @@
+from enum import Enum
 from typing import Union
 from fastapi import FastAPI
+from pydantic import BaseModel
+
+class ModelName(str, Enum):
+    alexnet = "alexnet"
+    resnet = "resnet"
+    lenet = "lenet"
 
 app = FastAPI()
 
+@app.get('/models/{model_name}')
+async def get_model(model_name: ModelName):
+    if model_name is ModelName.alexnet:
+        return {'model_name': model_name, 'message': 'Deep Learning FTW!'}
+    return {'model_name': model_name, 'message': 'Have some residuals'}
 
-@app.get("/")
-async def read_root():
-    return {"Hello": "World"}
-
-@app.get('/items/{item_id}')
-async def read_item(item_id: int, q: Union[str, None] = None):
-    return {"item_id": item_id, "q": q}
